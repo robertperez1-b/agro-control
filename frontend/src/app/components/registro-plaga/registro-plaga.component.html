@@ -1,24 +1,26 @@
 <div class="form-container">
   <h2>Registro de Plaga</h2>
   <form (ngSubmit)="onSubmit()">
-    <mat-form-field appearance="fill">
-      <mat-label>Tipo de plaga</mat-label>
-      <mat-select [(value)]="plaga.tipo" required>
-        <mat-option *ngFor="let tipo of tiposPlagas" [value]="tipo">
-          {{tipo}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+    <div class="form-group">
+      <label for="tipoPlaga">Tipo de plaga</label>
+      <select id="tipoPlaga" [(ngModel)]="plaga.tipo" name="tipo" required>
+        <option value="" disabled selected>Selecciona un tipo de plaga</option>
+        <option *ngFor="let tipo of tiposPlagas" [value]="tipo">
+          {{ tipo }}
+        </option>
+      </select>
+    </div>
 
-    <mat-form-field appearance="fill">
-      <mat-label>Intensidad</mat-label>
-      <mat-select [(value)]="plaga.intensidad" required>
-        <mat-option *ngFor="let nivel of nivelesIntensidad" [value]="nivel">
-          {{nivel}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+    <div class="form-group">
+      <label for="intensidad">Intensidad</label>
+      <select id="intensidad" [(ngModel)]="plaga.intensidad" name="intensidad" required>
+        <option value="" disabled selected>Selecciona la intensidad</option>
+        <option *ngFor="let nivel of nivelesIntensidad" [value]="nivel">
+          {{ nivel }}
+        </option>
+      </select>
+    </div>
 
-    <button mat-raised-button color="primary" type="submit">Registrar</button>
+    <button type="submit" class="submit-button">Registrar</button>
   </form>
 </div>

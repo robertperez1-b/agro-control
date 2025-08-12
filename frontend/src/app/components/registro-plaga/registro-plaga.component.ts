@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-registro-plaga',
+  standalone: true,  // Esto indica que el componente es independiente
+  imports: [CommonModule, FormsModule], // Importaciones necesarias
   templateUrl: './registro-plaga.component.html',
-  styleUrl: './registro-plaga.component.scss'
+  styleUrls: ['./registro-plaga.component.scss']
 })
+
 export class RegistroPlagaComponent {
   plaga = {
     tipo: '',
