@@ -1,7 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Plaga = require('../models/plaga.model');
-
+const cors = require('cors');
+app.use(cors());
+   
 // Obtener todas las plagas
 router.get('/', async (req, res) => {
   try {
